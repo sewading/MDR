@@ -1,0 +1,150 @@
+%% MDR_sensys大实验, Ori + Loc * MDR + MUSE
+tic
+format long
+data_list={
+    'Data_IMU_wy0305_confer_train1_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_wy0513_confer_train1_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_kang0217_confer_train1_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_younce_home_0703_test4_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_younce_home_0703_test3_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_yangsi1207_train_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_yangsi1206_test_free_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_yuning0215_train2_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_yuning0215_test1_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_younce_outdoor_0705_test3_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_younce_outdoor_0705_test4_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_yuning0215_train1_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_younce_apart1_0706_test1_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_miaomiao0217_confer_test_slow_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_kang0215_test1_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_wy0305_confer_train2_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_xianzhong0321_confer_test1_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_miaomiao0217_confer_test_fast_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_younce_home_0703_test2_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_chel0513_confer_train1_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_xianzhong_test_free_1209_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_chel0513_confer_test1_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_younce_audito_0708_test3_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_alex_0519_conf_train1_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_kang1208_test_custmize_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_kang1208_train2_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_miaomiao0215_train3_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_miaomiao0217_confer_train1_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_yuning1208_train2_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_yuning1208_test_custimize_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_yuning1208_test_free_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_miaomiao0215_train1_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_miaomiao1212_train1_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_miaomiao1212_train1_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_yangsi1209_cus_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_miaomiao_seattle_0808_bingxiang_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_xianzhong1209_train2_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_xianzhong1209_train1_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_miaomiao1212_train2_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_miaomiao0216_test2_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_miaomiao1212_test_cus_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_kang1208_test_free_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_miaomiao0216_train1_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_miaomiao1212_test_free_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_miaomiao1212_test_free_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_younce_stair_0708_test1_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_miaomiao0321_confer_test_fast_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_kevin0302_confer_test1_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_alex_0519_conf_train3_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_yuxin0302_confer_train2_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_alex_0519_conf_test1_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_kang0216_hw_train1_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_yuxin0302_confer_test1_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_younce_apart2_0709_test3_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_younce_apart2_0709_test2_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_kang0218hw_train2_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_kang0216_hw_test1_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_younce_lab_0702_test3_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_miaomiao_seattle_0808_micoven_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_kang0218hw_train1_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_miaomiao_seattle_0812_xiyiji5_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_kang0218hw_test1_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_younce_lab_0702_test2_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_younce_stair_0708_test2_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_kang0221hw_train1_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_younce_stair_0708_test3_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_younce_lab_0702_test1_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_miaomiao0218hw_train2_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_miaomiao_seattle_0812_xiyiji4_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_miaomiao0218hw_test1_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_younce_apart1_0706_test2_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_younce_apart1_0706_test3_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_yuning0218hw_train2_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_yuning0216_train1_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_kevin0301_hw_test1_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_chel0513_hw_train1_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_chel0513_hw_train2_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_wy0306_hw_test1_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_kevin0513_hw_train1_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_miaomiao_seattle_0812_xiyiji3_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_wy0513_hw_train1_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_miaomiao0301_hw_test1_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_miaomiao0218hw_train1_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_yangsi0218hw_test1_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_xiumin0321_hw_test1_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_chel0513_hw_test1_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_kevin0301_hw_train1_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_yuning0216_test1_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_miaomiao0217_hw_test1_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_wy0306_hw_train1_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_yuxin0301_hw_train1_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_alex_0516_hw_train3_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_yuning0218hw_train1_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_yangsi1211_test_free_slow_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_miaomiao0217_hw_train2_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_yangsi1211_test_free_medium_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_yuning0216_train2_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_yangsi1211_train_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_yuning0218hw_test1_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_yangsi1211_test_cus_fast_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_yangsi0103_test_cus_fast2_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_yangsi1211_test_free_fast_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_alex_0516_hw_test1_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_younce_audito_0708_test2_Undenoised_Ori_WG_Loc_WG.mat'
+    'Data_IMU_yangsi1211_test_cus_slow_Undenoised_Ori_WG_Loc_WG.mat'
+};
+N_data=length(data_list);
+script_list={'MDR_db','MDR_db_au','MDR_db_aupro','MDR_db_pro','MDR_MUSE'};
+N_script=length(script_list);
+ori_result=[{'Trace','N','Error_Grav','Error_Mag'},script_list];
+loc_result=ori_result;
+db_result=ori_result;
+for O1=1:N_data
+    oy=O1+1;
+    name=data_list{O1,1};
+    load (name)
+    N=length(A);
+    ori_result{oy,1}=name; ori_result{oy,2}=N;  ori_result{oy,3}=mean(Error_Grav);  ori_result{oy,4}=mean(Error_Mag);
+    loc_result{oy,1}=name; loc_result{oy,2}=N;  loc_result{oy,3}=mean(Error_Grav);  loc_result{oy,4}=mean(Error_Mag);
+    db_result{oy,1}=name; db_result{oy,2}=N;  db_result{oy,3}=mean(Error_Grav);  db_result{oy,4}=mean(Error_Mag);
+    for O2=1:N_script
+        clear Ori_Error Loc_Error Error_DB
+        eval(script_list{O2})
+        ox=O2+4;
+        ori_result{oy,ox}=mean(Ori_Error);
+        loc_result{oy,ox}=mean(Loc_Error);
+        if exist('Error_DB','var')
+            db_result{oy,ox}=mean(Error_DB);
+        end
+        disp('========================')
+        toc
+        progress=(O1+O2/N_script-1)/N_data;
+        fprintf('总进程：%3.0f%%\n', progress*100)
+        pause(1)
+        disp('========================')
+    end
+end
+
+writecell(ori_result,strcat('D:\MATLAB\MDR\sensys_ori.csv'))
+writecell(loc_result,strcat('D:\MATLAB\MDR\sensys_loc.csv'))
+writecell(db_result,strcat('D:\MATLAB\MDR\sensys_db.csv'))
+
+while 1
+    pause(.5)
+    beep
+end
